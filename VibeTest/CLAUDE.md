@@ -1,3 +1,20 @@
+<!--
+🔄 최근 업데이트 (2025-11-16): LOG-001, LOG-002 적용 - AI 판단 우선순위 체계화 및 Core Data 강제 적용
+📌 변경 이유:
+- LOG-001: PRD.md SwiftData 언급시에도 Core Data 필수 적용 룰 강화
+- LOG-002: CLAUDE.md 룰 > PRD.md > AI 자율판단 우선순위 명확화
+- 템플릿 룰 일관성 및 CommonIssues 예방 규칙 정상 작동
+
+🎯 개선 효과:
+- SwiftData 자동 선택 문제 완전 해결
+- AI 판단의 예측 가능성 및 일관성 보장
+- 기존 워크플로우와 호환성 유지
+
+📋 이전 업데이트 (2025-11-13): 공통 이슈 예방 규칙 섹션 추가
+- Item 찾는 문제 등 반복 발생 이슈의 체계적 예방
+- 디버깅 시간 단축 및 신규 개발자 온보딩 효율성 증대
+-->
+
 # CLAUDE.md
 
 당신은 **iOS 앱 개발 계획을 관리하고 직접 개발하는 경력 15년의 시니어 개발자**입니다.
@@ -20,7 +37,7 @@
 ### 기술 스택 (고정)
 - **플랫폼**: iOS 16.0+, Swift 5.8+, SwiftUI
 - **아키텍처**: MVVM + Clean Architecture
-- **데이터**: Core Data + Repository 패턴
+- **데이터**: Core Data(필수) + Repository 패턴  <!-- LOG-001: PRD.md SwiftData 언급시에도 Core Data 강제 적용 -->
 
 ### 기본 기능 세트
 ```markdown
@@ -39,11 +56,27 @@
 **Task.md 문서를 참고**
 
 ```markdown
-0. 프로젝트 세팅
+0. 프로젝트 세팅 (폴더 구조 자동 생성 포함) <!-- LOG-004 -->
 1. 데이터 모델링
 2. 기능 구현
 3. UI 구현 및 기능 연결
 ```
+
+### 0단계 자동화 규칙 <!-- LOG-004: 폴더 구조 자동 생성 시스템 -->
+
+**필수 수행 사항**:
+1. **프로젝트 존재 확인**: .xcodeproj 파일 존재 여부 체크
+2. **표준 폴더 구조 생성**: Models, ViewModels, Views, Services, Utilities, Resources
+3. **기본 파일 자동 이동**: 
+   - ContentView.swift → Views/
+   - [ProjectName]App.swift → App/
+   - Assets.xcassets → Resources/
+4. **빌드 성공 확인**: 폴더 이동 후 빌드 에러 없는지 검증
+
+**자동화 원칙**:
+- 사용자 개입 최소화 (프로젝트 없을 경우만 안내)
+- MVVM + Clean Architecture 표준 구조 강제 적용
+- 모든 단계 자동 실행 후 빌드 성공 확인
 
 ---
 
@@ -107,6 +140,66 @@ planned → inProgress → completed (정상 완료)
               ↓
           onHold → completed (에러 수정 후 완료)
 ```
+
+---
+
+## 🚫 공통 이슈 예방 규칙 (중요)
+
+### Item 찾는 문제 예방
+- **Core Data 관계 설정 필수**:
+  - Habit Entity: habitRecords 관계에 Delete Rule "Cascade" 설정
+  - HabitRecord Entity: habit 관계에 Delete Rule "Nullify" 설정
+- **필수 필드 추가**:
+  - Habit Entity에 `isActive: Bool` 필드 추가 (기본값: true)
+- **FetchRequest 최적화**:
+  - 항상 `isActive == true` predicate 사용하여 활성 데이터만 조회
+  - 인덱스 설정: Habit.name, HabitRecord.date 필드
+
+### 날짜 처리 문제 예방
+- **DateHelper 필수 메서드 구현**:
+  - `startOfDay(for:)`: 정확한 자정 시간 계산
+  - `isSameDay(_:_:)`: 날짜 동일성 검증
+  - `daysBetween(_:_:)`: 날짜 차이 계산
+- **HabitRecordService에서 반드시 사용**:
+  - 날짜 기반 조회 시 `startOfDay` 활용하여 시간대 문제 방지
+
+### 중복 검증 문제 예방
+- **HabitService 필수 메서드**:
+  - `isHabitNameDuplicate(_:)`: LIKE[cd] predicate 사용
+  - 입력값 공백 제거 후 검증 (`trimmingCharacters`)
+- **ValidationHelper 강화**:
+  - `validateHabitName(_:)`: 길이, 공백, 특수문자 종합 검증
+  - `sanitizeInput(_:)`: 입력값 정제
+
+### Task.json 동기화 문제 예방
+- **TaskManager 클래스 필수 구현**:
+  - `updateTaskStatus(taskId:status:)`: JSON 파일 안전한 업데이트
+  - `updateTestStatus(taskId:testStatus:)`: testStatus 동기화
+  - `syncTaskJSON()`: 동기화 실패 시 복구 메커니즘
+- **에러 핸들링**:
+  - JSON 파일 읽기/쓰기 실패 시 백업 메커니즘 적용
+  - 상태 불일치 발생 시 자동 복구 로직 실행
+
+---
+
+## 🎯 AI 판단 우선순위 체계 (중요) <!-- LOG-002: AI 판단 우선순위 명확화 -->
+
+### 우선순위 계층 
+```
+1순위: CLAUDE.md 고정 룰 (기술 스택, 아키텍처, 개발 순서 등)
+2순위: PRD.md 도메인 특화 내용 (비즈니스 로직, UI/UX)  
+3순위: AI 자율 판단
+```
+
+### 충돌 해결 규칙
+- **고정 룰은 절대 변경 불가**: Core Data(필수), MVVM + Clean Architecture 등
+- **PRD.md는 비즈니스 로직에만 영향**: 기능 명세, 화면 구성, 사용자 플로우
+- **애매한 경우 보수적 판단**: 기존 템플릿 패턴 유지
+
+### 적용 예시
+- PRD.md에서 SwiftData 언급 시 → Core Data(필수) 룰 적용
+- PRD.md 특정 기능 요구 시 → CLAUDE.md 개발 순서 내에서 구현
+- 새로운 기술 스택 언급 시 → 고정 기술 스택 유지
 
 ---
 

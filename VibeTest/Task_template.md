@@ -1,3 +1,20 @@
+<!-- 
+🔄 최근 업데이트 (2025-11-16): LOG-001 적용 - Core Data 필수 사용 명시
+📌 변경 이유:
+- LOG-001: SwiftData 대신 Core Data 필수 사용 룰 강화
+- 모든 Entity 정의에서 Core Data 명시적 표기
+- CommonIssues 예방 규칙과 일관성 유지
+
+🎯 개선 효과:
+- SwiftData 자동 선택 문제 완전 차단
+- 템플릿 룰 일관성 보장
+- 데이터 스택 관련 에러 예방
+
+📋 이전 업데이트 (2025-11-13): Item 찾는 문제 해결방안 통합
+- Core Data Entity 관계 설정 미흡으로 인한 데이터 조회 실패 예방
+- 표준화된 검증 및 날짜 처리 로직 적용
+-->
+
 # Task_template.md — 앱별 개발 순서 템플릿
 
 > **AI_PRD.md 문서를 기반으로 아래 작성 방법 및 문서 형식에 맞춰 Task.md 문서를 생성합니다.**
@@ -5,66 +22,183 @@
 > **사용 시점**: 개발 시작부터 완료까지 지속적으로 참조  
 > **용도**: 전체 개발 체크리스트 / **Task.json 작성에 필요** 
 
+## 📋 SwiftUI 뷰명 표준 규칙 <!-- LOG-003: 뷰 이름 표준화 및 일관성 규칙 -->
+
+### ✅ 올바른 뷰명 패턴
+- **ContentView**: 메인 진입점 (Xcode 기본 생성)
+- **MainTabView**: 탭 컨테이너 
+- **[Entity]ListView**: 목록 화면 (예: HabitListView, SketchListView)
+- **Add[Entity]View**: 추가 화면 (예: AddHabitView, AddSketchView)
+- **Edit[Entity]View**: 편집 화면 (예: EditHabitView, EditSketchView)
+- **[Entity]DetailView**: 상세 화면 (예: HabitDetailView)
+- **SettingsView**: 설정 화면
+
+### ❌ 지양할 뷰명 (컴파일 에러 원인)
+- ~~PermissionView~~ → 시스템 권한 요청 사용
+- ~~HomeView~~ → ContentView 사용
+- ~~DataContainer~~ → PersistenceController 사용  
+- ~~HistoryView~~ → [Entity]ListView 사용
+- ~~DashboardView~~ → MainTabView 또는 ContentView 사용
+
+### 🔍 뷰명 검증 체크리스트
+Task 작성 시 반드시 확인:
+- [ ] SwiftUI에서 실제 구현 가능한 뷰명인가?
+- [ ] Xcode 프로젝트 구조와 일치하는가?
+- [ ] 표준 네이밍 컨벤션을 따르는가?
+- [ ] 다른 프레임워크 용어와 혼동되지 않는가?
+
+## 📱 Swift 6 동시성 호환성 체크리스트 <!-- LOG-005: Swift 6 동시성 문제 예방 -->
+
+### ✅ 필수 Import 구문 확인
+각 파일 생성 시 반드시 확인:
+- [ ] UIApplication 사용 시: `import UIKit` 추가
+- [ ] Core Motion 사용 시: `import CoreMotion` 추가
+- [ ] Combine Publisher 사용 시: `import Combine` 추가
+- [ ] SwiftData 사용 시: `import SwiftData` 추가
+
+### ✅ 동시성 코드 작성 규칙
+Timer 및 비동기 작업 시:
+- [ ] Timer 클로저에서 MainActor 메서드 호출 시 `Task { @MainActor in }` 래핑
+- [ ] NotificationCenter 클로저에서 UI 업데이트 시 MainActor Task 래핑
+- [ ] DispatchQueue.main.asyncAfter 내부도 MainActor Task 적용
+
+### ✅ 에러 처리 표준화
+CoreMotion 에러 처리 시:
+- [ ] CMError 직접 캐스팅 대신 NSError + CMErrorCode 패턴 사용
+- [ ] 모든 에러 케이스에 대한 사용자 친화적 메시지 제공
+- [ ] nil 처리 및 기본 에러 메시지 제공
+
+### 🔧 코드 품질 검증
+구현 완료 후:
+- [ ] 미사용 변수를 `_`로 교체
+- [ ] Boolean 체크만 필요한 경우 변수 할당 방식 개선
+- [ ] 모든 Swift 6 관련 경고 및 에러 제거
+
+## 📊 데이터 스택 선택 원칙 <!-- LOG-006: 데이터 스택 충돌 문제 해결 -->
+
+### ⚠️ 중요: CLAUDE.md 룰 우선 적용
+**문서 간 충돌 시 우선순위**:
+```
+1순위: CLAUDE.md 고정 룰 (Core Data 필수)
+2순위: PRD.md 도메인 특화 내용  
+3순위: AI 자율 판단
+```
+
+**핵심 원칙**:
+- PRD.md에서 **SwiftData** 언급되어도 → **Core Data(필수)** 적용
+- 기술 스택은 절대 변경 불가
+- 애매한 경우 보수적 판단 (기존 템플릿 패턴 유지)
+
+### ✅ Task 작성 시 데이터 스택 체크리스트
+- [ ] **데이터 스택을 Core Data로 명시**
+- [ ] **SwiftData 관련 import 구문 사용 금지** (import SwiftData ❌)
+- [ ] **PersistenceController 패턴 적용** 
+- [ ] **Repository 패턴 구현 명시**
+- [ ] **@Environment(\.managedObjectContext) 사용**
+- [ ] **SwiftData @Model 어노테이션 대신 Core Data Entity 사용**
+
+### 🚫 금지 사항
+- SwiftData 관련 모든 구문 사용 금지
+- @Model, @Query, ModelContainer 등 SwiftData 전용 어노테이션
+- SwiftData 기반 템플릿 참조
+
+### 🔄 변경 가이드
+PRD.md에서 SwiftData 언급된 경우 Task.md 작성 시:
+```markdown
+# ❌ PRD.md 원본
+- SwiftData (데이터 저장)
+
+# ✅ Task.md 변경
+- Core Data Entity 정의 (CLAUDE.md 룰 우선 적용)
+- PersistenceController 구현  
+- Repository 패턴 적용
+``` 
+
 
 ```
 # 데일리 습관 트래커 개발 명세서
 
 ## 0단계: 프로젝트 세팅
 
-### 작업 항목 (Task Breakdown)
-- Xcode 프로젝트 생성
-  - Xcode 프로젝트 생성여부 확인
-      - 생성 완료: 다음 작업(아키텍처에 따른 폴더 구조 생성) 수행
-      - 생성 미완료: Xcode 프로젝트 생성 가이드를 사용자에게 전달하고, 생성 완료를 기다린다
+### 작업 항목 (Task Breakdown) <!-- LOG-004: 폴더 구조 자동 생성 시스템 -->
 
-#### Xcode 프로젝트 생성 가이드
+- MVVM + Clean Architecture 프로젝트 구조 자동 생성
+  - Xcode 프로젝트가 이미 존재하는지 확인
+  - 표준 폴더 구조 생성 (Models, ViewModels, Views, Services, Utilities, Resources)
+  - 기존 파일들을 적절한 폴더로 자동 이동
+  - 빌드 성공 확인
 
-안녕하세요! 개발 시작 전에 먼저 아래와 같이 Xcode에서 프로젝트를 생성해 주시면 다음 단계를 진행할 수 있습니다.
+#### 프로젝트 구조 자동 생성 프로세스 <!-- LOG-004 -->
+
+**1단계: 프로젝트 존재 여부 확인**
+- 현재 디렉토리에 .xcodeproj 파일이 있는지 확인
+- 없으면 사용자에게 Xcode 프로젝트 생성 안내
+
+**2단계: 표준 폴더 구조 생성**
+```
+[ProjectName]/
+├── App/
+├── Models/
+├── ViewModels/  
+├── Views/
+├── Services/
+├── Utilities/
+└── Resources/
+```
+
+**3단계: 기본 파일 자동 이동**
+- ContentView.swift → Views/
+- [ProjectName]App.swift → App/
+- Assets.xcassets → Resources/
+- Preview Content → Resources/
+
+#### Xcode 프로젝트 생성 가이드 (프로젝트 없을 경우)
 
 1. **Xcode 실행** → "Create New Project" 선택
 2. **iOS 탭** → "App" 선택 → Next
 3. **프로젝트 설정:**
-   - Product Name: `DailyHabitTracker`
+   - Product Name: `[앱명에 맞게 수정]`
    - Team: (본인 계정)
    - Organization Identifier: `com.yourname`
    - Interface: **SwiftUI** ✅
    - Language: **Swift** ✅
-   - Storage: **Core Data** ✅
+   - Storage: **Core Data(필수)** ✅ <!-- LOG-001: Core Data 필수 사용 강제 -->
    - Include Tests: 선택 사항
 4. **저장 위치:** 원하는 위치 선택 후 Create
 5. **빌드 확인** (⌘ + B)
 
 프로젝트 생성이 완료되면 **"생성 완료"**라고 답변해주세요.
 
-### 완료 기준
-- Xcode 프로젝트 생성 확인
-- 모든 폴더 생성 완료
-- 기존 Xcode 생성 파일들을 적절한 폴더로 이동
-- 빌드 가능한 상태 확인
+### 완료 기준 <!-- LOG-004: 자동화된 완료 기준 -->
+- Xcode 프로젝트 존재 확인 
+- MVVM + Clean Architecture 표준 폴더 구조 생성 완료
+- 기존 파일들의 적절한 폴더 자동 이동 완료
+- 빌드 성공 확인 (Build Error 0)
 
 ---
 
 ## 1단계: 데이터 모델링
 
 ### 작업 항목 (Task Breakdown)
-- Habit Entity 정의 (Core Data)
+- Habit Entity 정의 (Core Data 필수) <!-- LOG-001: SwiftData 대신 Core Data 강제 적용 -->
   - id: UUID (Primary Key)
   - name: String (습관 이름)
   - emoji: String? (이모지, 선택 사항)
   - frequency: String (매일/주중/주말/주N회)
+  - isActive: Bool (활성 상태, 기본값 true)
   - createdAt: Date (생성 날짜)
   - updatedAt: Date (수정 날짜)
-  - habitRecords: Relationship (1:N, HabitRecord와 관계)
+  - habitRecords: Relationship (1:N, HabitRecord와 관계, Delete Rule: Cascade)
   - **수정 파일**:
     - `DailyHabitTracker.xcdatamodeld`
     - `Habit+CoreDataClass.swift`
     - `Habit+CoreDataProperties.swift`
   
-- HabitRecord Entity 정의 (Core Data)
+- HabitRecord Entity 정의 (Core Data 필수) <!-- LOG-001: SwiftData 대신 Core Data 강제 적용 -->
   - id: UUID (Primary Key)
   - date: Date (기록 날짜)
   - isCompleted: Bool (완료 여부)
-  - habit: Relationship (N:1, Habit과 관계)
+  - habit: Relationship (N:1, Habit과 관계, Delete Rule: Nullify)
   - **수정 파일**:
     - `DailyHabitTracker.xcdatamodeld`
     - `HabitRecord+CoreDataClass.swift`
@@ -79,10 +213,17 @@
 
 - 데이터 검증 규칙 정의
   - 습관 이름 길이 제한 (1-30자)
-  - 중복 이름 검증
+  - 중복 이름 검증 (대소문자 구분 없음, 공백 제거)
   - 날짜 유효성 검증
   - **수정 파일**:
-    - `ValidationRules.swift`
+    - `ValidationHelper.swift`
+
+- Core Data 인덱스 및 최적화 설정
+  - Habit.name 필드에 인덱스 추가
+  - HabitRecord.date 필드에 인덱스 추가
+  - FetchRequest 최적화를 위한 predicate 가이드라인
+  - **수정 파일**:
+    - `DailyHabitTracker.xcdatamodeld` (Index 설정)
 
 ### 완료 기준 (Definition of Done)
 - Habit, HabitRecord Entity 정의 완료
@@ -101,16 +242,22 @@
   - 습관 추가 로직 (context의 insert 메서드)
   - 습관 수정 로직
   - 습관 삭제 로직 (context의 delete 메서드)
-  - 습관 목록 조회 로직
-  - 중복 검증 로직
+  - 습관 목록 조회 로직 (isActive = true 필터링)
+  - 중복 검증 로직 (LIKE[cd] predicate 사용, 공백 제거)
+  - **필수 구현 메서드**:
+    - `isHabitNameDuplicate(_:)` - 대소문자 무관 중복 검증
+    - `getActiveHabits()` - 활성 습관만 조회
   - **수정 파일**:
     - `HabitService.swift`
 
 - HabitRecordService 로직 구현
   - 오늘 날짜 체크 생성 로직
   - 체크 상태 토글 로직
-  - 특정 날짜 기록 조회 로직
+  - 특정 날짜 기록 조회 로직 (DateHelper.startOfDay 활용)
   - 날짜별 완료율 계산 로직
+  - **필수 구현 메서드**:
+    - `getRecord(for:on:)` - 정확한 날짜 범위로 조회
+    - `createRecord(for:date:)` - startOfDay 기준 생성
   - **수정 파일**:
     - `HabitRecordService.swift`
 
@@ -134,13 +281,20 @@
   - 오늘 날짜 판단 (Calendar의 isDateInToday 메서드)
   - 자정 기준 날짜 변경 감지
   - 날짜 비교 및 차이 계산
+  - **필수 구현 메서드**:
+    - `startOfDay(for:)` - 정확한 자정 시간 계산
+    - `isSameDay(_:_:)` - 날짜 동일성 검증
+    - `daysBetween(_:_:)` - 날짜 차이 계산
   - **수정 파일**:
     - `DateHelper.swift`
 
 - 입력 검증 로직
   - 습관 이름 유효성 검증 (1-30자)
   - 중복 이름 검증
-  - 빈 값 검증
+  - 빈 값 검증 (공백 제거 후 검증)
+  - **필수 구현 메서드**:
+    - `validateHabitName(_:)` - 종합 이름 검증
+    - `sanitizeInput(_:)` - 입력값 정제
   - **수정 파일**:
     - `ValidationHelper.swift`
 
@@ -150,6 +304,18 @@
   - 자동 저장 트리거
   - **수정 파일**:
     - `DataManager.swift`
+
+- Task 상태 동기화 로직
+  - Task.json 파일 읽기/쓰기
+  - Task 상태 업데이트 (planned/inProgress/completed/onHold)
+  - testStatus 동기화 (pending/ready/checking/checked/excluded)
+  - 동기화 실패 시 복구 메커니즘
+  - **필수 구현 메서드**:
+    - `updateTaskStatus(taskId:status:)` - Task 상태 업데이트
+    - `updateTestStatus(taskId:testStatus:)` - Test 상태 업데이트
+    - `syncTaskJSON()` - JSON 파일 동기화
+  - **수정 파일**:
+    - `TaskManager.swift` (신규 생성)
 
 ### 완료 기준 (Definition of Done)
 - 모든 CRUD 기능 구현 완료
@@ -195,7 +361,7 @@
     > 🛑 **중단점**: 작업 완료 후 사용자 테스트 확인 대기
 
 - HabitListView 개발
-  - FetchRequest로 습관 목록 자동 바인딩
+  - FetchRequest로 습관 목록 자동 바인딩 (isActive = true 필터링)
   - Environment의 managedObjectContext로 컨텍스트 주입
   - 오늘 날짜 표시
   - 습관 리스트 표시 및 정렬
@@ -204,6 +370,13 @@
   - 스와이프 삭제 제스처 및 삭제 기능 연동
   - 플러스 버튼 및 추가 화면 네비게이션
   - 빈 상태 UI (습관이 없을 때)
+  - **필수 FetchRequest 설정**:
+    ```swift
+    @FetchRequest(
+        sortDescriptors: [NSSortDescriptor(keyPath: \Habit.name, ascending: true)],
+        predicate: NSPredicate(format: "isActive == true")
+    ) var habits: FetchedResults<Habit>
+    ```
   - **수정 파일**:
     - `HabitListView.swift`
     - `HabitRowView.swift`

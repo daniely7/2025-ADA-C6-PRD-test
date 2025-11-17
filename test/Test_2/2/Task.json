@@ -1,0 +1,265 @@
+{
+  "project": {
+    "id": 1,
+    "name": "걷기 분석 앱 (StepAnalysisApp)",
+    "milestones": [
+      {
+        "id": 1,
+        "title": "0단계: 프로젝트 세팅",
+        "type": "setup",
+        "tasks": [
+          {
+            "id": 1,
+            "title": "프로젝트 존재 확인 및 생성",
+            "title_ux": "iOS 프로젝트 기본 설정",
+            "status": "planned",
+            "testStatus": "excluded",
+            "priority": "high"
+          },
+          {
+            "id": 2,
+            "title": "표준 폴더 구조 자동 생성",
+            "title_ux": "MVVM 아키텍처 폴더 구조 설정",
+            "status": "planned",
+            "testStatus": "excluded",
+            "priority": "high"
+          },
+          {
+            "id": 3,
+            "title": "기본 파일 이동",
+            "title_ux": "프로젝트 파일 정리",
+            "status": "planned",
+            "testStatus": "pending",
+            "priority": "medium"
+          },
+          {
+            "id": 4,
+            "title": "빌드 성공 확인",
+            "title_ux": "프로젝트 빌드 검증",
+            "status": "planned",
+            "testStatus": "pending",
+            "priority": "high"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "1단계: 데이터 모델링",
+        "type": "modeling",
+        "tasks": [
+          {
+            "id": 5,
+            "title": "WalkingSession Entity 정의",
+            "title_ux": "걷기 세션 데이터 모델 생성",
+            "status": "planned",
+            "testStatus": "excluded",
+            "priority": "high"
+          },
+          {
+            "id": 6,
+            "title": "StepData Entity 정의",
+            "title_ux": "걸음 데이터 모델 생성",
+            "status": "planned",
+            "testStatus": "excluded",
+            "priority": "high"
+          },
+          {
+            "id": 7,
+            "title": "Core Data 관계 설정",
+            "title_ux": "데이터 모델 관계 연결",
+            "status": "planned",
+            "testStatus": "excluded",
+            "priority": "high"
+          },
+          {
+            "id": 8,
+            "title": "PersistenceController 구현",
+            "title_ux": "데이터 저장소 설정",
+            "status": "planned",
+            "testStatus": "pending",
+            "priority": "high"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "2단계: 핵심 서비스 구현",
+        "type": "services",
+        "tasks": [
+          {
+            "id": 9,
+            "title": "MotionService 구현",
+            "title_ux": "걸음수 측정 서비스 구현",
+            "status": "planned",
+            "testStatus": "pending",
+            "priority": "high"
+          },
+          {
+            "id": 10,
+            "title": "SessionService 구현",
+            "title_ux": "세션 관리 서비스 구현",
+            "status": "planned",
+            "testStatus": "pending",
+            "priority": "high"
+          },
+          {
+            "id": 11,
+            "title": "Repository 패턴 구현",
+            "title_ux": "데이터 접근 계층 구현",
+            "status": "planned",
+            "testStatus": "excluded",
+            "priority": "medium"
+          },
+          {
+            "id": 12,
+            "title": "ValidationHelper 구현",
+            "title_ux": "데이터 검증 유틸리티 구현",
+            "status": "planned",
+            "testStatus": "excluded",
+            "priority": "medium"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "3단계: ViewModel 구현",
+        "type": "viewmodels",
+        "tasks": [
+          {
+            "id": 13,
+            "title": "WalkingViewModel 구현",
+            "title_ux": "걷기 화면 뷰모델 구현",
+            "status": "planned",
+            "testStatus": "excluded",
+            "priority": "high"
+          },
+          {
+            "id": 14,
+            "title": "HistoryViewModel 구현",
+            "title_ux": "기록 화면 뷰모델 구현",
+            "status": "planned",
+            "testStatus": "excluded",
+            "priority": "medium"
+          },
+          {
+            "id": 15,
+            "title": "ChartDataService 구현",
+            "title_ux": "그래프 데이터 서비스 구현",
+            "status": "planned",
+            "testStatus": "excluded",
+            "priority": "high"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "4단계: UI 구현",
+        "type": "ui",
+        "tasks": [
+          {
+            "id": 16,
+            "title": "ContentView 수정",
+            "title_ux": "메인 화면 레이아웃 구현",
+            "status": "planned",
+            "testStatus": "pending",
+            "priority": "high"
+          },
+          {
+            "id": 17,
+            "title": "WalkingView 구현",
+            "title_ux": "실시간 측정 화면 구현",
+            "status": "planned",
+            "testStatus": "pending",
+            "priority": "high"
+          },
+          {
+            "id": 18,
+            "title": "HistoryListView 구현",
+            "title_ux": "세션 목록 화면 구현",
+            "status": "planned",
+            "testStatus": "pending",
+            "priority": "medium"
+          },
+          {
+            "id": 19,
+            "title": "SessionDetailView 구현",
+            "title_ux": "세션 상세 화면 구현",
+            "status": "planned",
+            "testStatus": "pending",
+            "priority": "medium"
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "5단계: 권한 및 에러 처리",
+        "type": "permissions",
+        "tasks": [
+          {
+            "id": 20,
+            "title": "권한 요청 플로우 구현",
+            "title_ux": "Motion 권한 요청 구현",
+            "status": "planned",
+            "testStatus": "pending",
+            "priority": "high"
+          },
+          {
+            "id": 21,
+            "title": "에러 상태 처리",
+            "title_ux": "에러 핸들링 구현",
+            "status": "planned",
+            "testStatus": "pending",
+            "priority": "medium"
+          },
+          {
+            "id": 22,
+            "title": "데이터 자동 삭제 기능",
+            "title_ux": "데이터 정리 기능 구현",
+            "status": "planned",
+            "testStatus": "excluded",
+            "priority": "low"
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "title": "6단계: 최종 통합 및 테스트",
+        "type": "integration",
+        "tasks": [
+          {
+            "id": 23,
+            "title": "전체 앱 플로우 검증",
+            "title_ux": "전체 기능 통합 테스트",
+            "status": "planned",
+            "testStatus": "pending",
+            "priority": "high"
+          },
+          {
+            "id": 24,
+            "title": "UI/UX 최적화",
+            "title_ux": "사용자 경험 최적화",
+            "status": "planned",
+            "testStatus": "pending",
+            "priority": "medium"
+          },
+          {
+            "id": 25,
+            "title": "빌드 최적화",
+            "title_ux": "성능 및 코드 최적화",
+            "status": "planned",
+            "testStatus": "excluded",
+            "priority": "medium"
+          }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "created": "2025-11-17",
+    "updated": "2025-11-17",
+    "version": "1.0",
+    "totalTasks": 25,
+    "completedTasks": 0,
+    "progressPercentage": 0
+  }
+}

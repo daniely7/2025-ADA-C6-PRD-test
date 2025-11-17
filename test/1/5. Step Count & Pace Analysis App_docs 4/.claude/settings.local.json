@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/yeogangsu/Desktop/wwai-prd_test/test/1/**)",
+      "Bash(ls:*)",
+      "Bash(xcodebuild:*)",
+      "Bash(find:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

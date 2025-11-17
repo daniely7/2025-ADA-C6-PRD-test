@@ -1,0 +1,555 @@
+{
+  "project": {
+    "id": 1,
+    "name": "Step Count Pace Analysis App",
+    "milestones": [
+      {
+        "id": 1,
+        "title": "프로젝트 세팅 + 데이터 모델링",
+        "type": "setupAndModeling",
+        "tasks": [
+          {
+            "id": 1,
+            "title": "Xcode 프로젝트 생성",
+            "title_ux": "Xcode 프로젝트 준비하기",
+            "summary_ux": "iOS 앱 개발을 위한 프로젝트 파일 생성하기",
+            "status": "completed",
+            "testStatus": "excluded",
+            "detail": {
+              "description_ux": {
+                "general": [],
+                "view": [],
+                "feature": []
+              },
+              "modifiedFiles": [
+                "프로젝트 폴더 구조"
+              ],
+              "checklist_ux": []
+            }
+          },
+          {
+            "id": 2,
+            "title": "아키텍처에 따른 폴더 구조 생성",
+            "title_ux": "앱 구조 폴더 만들기",
+            "summary_ux": "깔끔한 코드 관리를 위한 폴더 구조 설정하기",
+            "status": "completed",
+            "testStatus": "excluded",
+            "detail": {
+              "description_ux": {
+                "general": [
+                  "MVVM + Clean Architecture 패턴에 따라 프로젝트를 구조화해요",
+                  "Models 폴더는 SwiftData 모델과 데이터 구조를 담당해요",
+                  "Services 폴더는 CoreMotion 센서 처리 및 비즈니스 로직을 담당해요",
+                  "Views 폴더는 SwiftUI View 컴포넌트를 담당해요",
+                  "ViewModels 폴더는 MVVM 패턴의 ViewModel을 담당해요",
+                  "Utilities 폴더는 유틸리티 및 헬퍼 클래스를 담당해요"
+                ],
+                "view": [],
+                "feature": []
+              },
+              "modifiedFiles": [
+                "프로젝트 폴더 구조"
+              ],
+              "checklist_ux": []
+            }
+          },
+          {
+            "id": 3,
+            "title": "WalkingSession 모델 정의 (SwiftData)",
+            "title_ux": "운동 세션 정보 구조 만들기",
+            "summary_ux": "걷기 운동 기록을 저장할 데이터 구조 정의하기",
+            "status": "completed",
+            "testStatus": "excluded",
+            "detail": {
+              "description_ux": {
+                "general": [
+                  "사용자의 걷기 운동 세션 정보를 저장하는 데이터 구조예요",
+                  "각 세션은 고유 ID로 식별돼요",
+                  "시작 시간, 종료 시간, 걸음수, 속도, 보폭 등의 핵심 지표를 저장해요",
+                  "실시간으로 수집된 데이터 포인트들을 배열로 저장해요",
+                  "활성 세션과 완료된 세션을 구분하여 관리해요"
+                ],
+                "view": [],
+                "feature": []
+              },
+              "modifiedFiles": [
+                "Models/WalkingSession.swift"
+              ],
+              "checklist_ux": []
+            }
+          },
+          {
+            "id": 4,
+            "title": "DataPoint 모델 정의 (SwiftData)",
+            "title_ux": "실시간 측정 데이터 구조 만들기",
+            "summary_ux": "그래프를 위한 시계열 데이터 구조 정의하기",
+            "status": "completed",
+            "testStatus": "excluded",
+            "detail": {
+              "description_ux": {
+                "general": [
+                  "실시간으로 측정되는 센서 데이터를 저장하는 구조예요",
+                  "각 데이터 포인트는 특정 시점의 걸음수, 속도, 보폭을 기록해요",
+                  "그래프를 그리기 위한 시계열 데이터로 사용돼요",
+                  "어떤 세션에 속하는지 관계를 정의해요",
+                  "걸음마다 새로운 데이터 포인트가 생성돼요"
+                ],
+                "view": [],
+                "feature": []
+              },
+              "modifiedFiles": [
+                "Models/DataPoint.swift"
+              ],
+              "checklist_ux": []
+            }
+          },
+          {
+            "id": 5,
+            "title": "SwiftData 컨테이너 설정",
+            "title_ux": "데이터 저장소 설정하기",
+            "summary_ux": "앱의 데이터를 안전하게 저장할 시스템 구축하기",
+            "status": "completed",
+            "testStatus": "excluded",
+            "detail": {
+              "description_ux": {
+                "general": [
+                  "앱의 데이터 저장소를 초기화하고 관리해요",
+                  "SwiftData를 사용하여 데이터를 영구 저장해요",
+                  "Xcode 미리보기를 위한 임시 저장소를 제공해요",
+                  "앱 업데이트 시 데이터 마이그레이션을 관리해요",
+                  "앱 전체에서 일관된 데이터 접근 방식을 보장해요"
+                ],
+                "view": [],
+                "feature": []
+              },
+              "modifiedFiles": [
+                "Models/DataContainer.swift",
+                "StepCountPaceAnalysisAppApp.swift"
+              ],
+              "checklist_ux": []
+            }
+          }
+        ],
+        "taskCount": 5,
+        "completedCount": 5
+      },
+      {
+        "id": 2,
+        "title": "기능 구현",
+        "type": "featureImplementation",
+        "tasks": [
+          {
+            "id": 1,
+            "title": "CoreMotionService 구현",
+            "title_ux": "센서 측정 기능 만들기",
+            "summary_ux": "걸음수, 속도, 보폭을 실시간으로 측정하는 기능 구현하기",
+            "status": "completed",
+            "testStatus": "excluded",
+            "detail": {
+              "description_ux": {
+                "general": [],
+                "view": [],
+                "feature": [
+                  "CoreMotion 프레임워크를 사용하여 센서 데이터를 수집해요",
+                  "사용자의 걸음수를 실시간으로 측정해요",
+                  "걸음수와 시간을 기반으로 속도를 계산해요",
+                  "센서 데이터를 통해 보폭을 추정해요",
+                  "노이즈를 제거하기 위한 데이터 필터링을 적용해요",
+                  "Motion & Fitness 권한을 요청하고 관리해요"
+                ]
+              },
+              "modifiedFiles": [
+                "Services/CoreMotionService.swift"
+              ],
+              "checklist_ux": []
+            }
+          },
+          {
+            "id": 2,
+            "title": "SessionService 구현",
+            "title_ux": "운동 세션 관리 기능 만들기",
+            "summary_ux": "운동 시작, 일시정지, 종료 및 데이터 저장 기능 구현하기",
+            "status": "completed",
+            "testStatus": "excluded",
+            "detail": {
+              "description_ux": {
+                "general": [],
+                "view": [],
+                "feature": [
+                  "새로운 걷기 세션을 시작할 수 있어요",
+                  "진행 중인 세션을 일시정지하고 재개할 수 있어요",
+                  "세션을 종료하고 결과를 자동으로 저장해요",
+                  "실시간으로 센서 데이터를 수집하여 세션에 기록해요",
+                  "앱이 백그라운드로 전환될 때 세션을 자동 일시정지해요",
+                  "모든 세션 데이터는 SwiftData에 영구 저장돼요"
+                ]
+              },
+              "modifiedFiles": [
+                "Services/SessionService.swift"
+              ],
+              "checklist_ux": []
+            }
+          },
+          {
+            "id": 3,
+            "title": "StatisticsService 구현",
+            "title_ux": "통계 계산 기능 만들기",
+            "summary_ux": "평균 속도, 보폭 등 운동 통계를 계산하는 기능 구현하기",
+            "status": "completed",
+            "testStatus": "excluded",
+            "detail": {
+              "description_ux": {
+                "general": [],
+                "view": [],
+                "feature": [
+                  "세션 동안의 평균 속도를 계산해요",
+                  "세션 동안의 평균 보폭을 계산해요",
+                  "세션의 총 걸음수를 집계해요",
+                  "세션의 총 진행 시간을 계산해요",
+                  "과거 세션들의 통계 데이터를 제공해요",
+                  "실시간으로 업데이트되는 통계를 제공해요"
+                ]
+              },
+              "modifiedFiles": [
+                "Services/StatisticsService.swift"
+              ],
+              "checklist_ux": []
+            }
+          },
+          {
+            "id": 4,
+            "title": "데이터 검증 로직",
+            "title_ux": "데이터 검증 기능 만들기",
+            "summary_ux": "센서 데이터의 정확성을 확인하고 오류를 처리하는 기능",
+            "status": "completed",
+            "testStatus": "excluded",
+            "detail": {
+              "description_ux": {
+                "general": [],
+                "view": [],
+                "feature": [
+                  "센서에서 수집된 데이터의 유효성을 검증해요",
+                  "비정상적인 이상값을 감지하고 필터링해요",
+                  "센서 오류나 권한 거부 등의 에러 상황을 처리해요",
+                  "데이터 수집 실패 시 사용자에게 적절한 피드백을 제공해요",
+                  "앱의 안정성을 보장하기 위한 예외 처리를 구현해요"
+                ]
+              },
+              "modifiedFiles": [
+                "Utilities/ValidationHelper.swift"
+              ],
+              "checklist_ux": []
+            }
+          },
+          {
+            "id": 5,
+            "title": "권한 관리 서비스",
+            "title_ux": "센서 권한 관리 기능 만들기",
+            "summary_ux": "Motion & Fitness 권한을 요청하고 관리하는 기능",
+            "status": "completed",
+            "testStatus": "excluded",
+            "detail": {
+              "description_ux": {
+                "general": [],
+                "view": [],
+                "feature": [
+                  "앱 시작 시 Motion & Fitness 권한을 요청해요",
+                  "권한 상태의 변화를 실시간으로 모니터링해요",
+                  "권한이 거부된 경우 설정 앱으로 이동하는 딥링크를 제공해요",
+                  "권한 없이는 측정 기능을 비활성화해요",
+                  "사용자에게 권한의 필요성을 명확히 안내해요"
+                ]
+              },
+              "modifiedFiles": [
+                "Services/PermissionService.swift"
+              ],
+              "checklist_ux": []
+            }
+          }
+        ],
+        "taskCount": 5,
+        "completedCount": 5
+      },
+      {
+        "id": 3,
+        "title": "UI 구현 및 기능 연결",
+        "type": "uiImplementation",
+        "tasks": [
+          {
+            "id": 1,
+            "title": "ContentView 개발",
+            "title_ux": "메인 앱 화면 만들기",
+            "summary_ux": "앱의 기본 구조와 권한 상태에 따른 화면 분기 구현하기",
+            "status": "completed",
+            "testStatus": "ready",
+            "detail": {
+              "description_ux": {
+                "general": [],
+                "view": [
+                  "앱 시작 시 가장 먼저 보이는 메인 화면이에요",
+                  "상단에 앱 제목이 표시돼요",
+                  "중앙에 현재 선택된 화면의 내용이 보여요",
+                  "하단에 홈과 히스토리 탭 버튼이 있어요"
+                ],
+                "feature": [
+                  "Motion & Fitness 권한 상태를 확인해요",
+                  "권한이 허용된 경우 홈 화면을 표시해요",
+                  "권한이 거부된 경우 권한 요청 화면을 표시해요",
+                  "탭을 통해 홈과 히스토리 화면 간 전환이 가능해요"
+                ]
+              },
+              "modifiedFiles": [
+                "Views/ContentView.swift"
+              ],
+              "checklist_ux": [
+                "시뮬레이터 빌드가 잘 되나요?",
+                "앱 실행 시 메인 화면이 보이나요?",
+                "앱 제목이 상단에 표시되나요?",
+                "하단에 홈과 히스토리 탭 버튼이 보이나요?",
+                "권한 상태에 따라 적절한 화면이 표시되나요?"
+              ]
+            }
+          },
+          {
+            "id": 2,
+            "title": "HomeView 개발",
+            "title_ux": "홈 화면 만들기",
+            "summary_ux": "걸음수, 속도, 보폭을 실시간으로 표시하는 메인 화면 구현",
+            "status": "completed",
+            "testStatus": "ready",
+            "detail": {
+              "description_ux": {
+                "general": [],
+                "view": [
+                  "상단에 현재 걸음수, 속도, 보폭이 큰 숫자로 표시돼요",
+                  "중앙에 실시간으로 움직이는 파란색 그래프가 있어요",
+                  "하단에 크게 배치된 시작 버튼이 있어요",
+                  "측정 중에는 일시정지와 종료 버튼이 표시돼요"
+                ],
+                "feature": [
+                  "시작 버튼을 누르면 0.5초 내에 센서가 활성화돼요",
+                  "걸음마다 실시간으로 지표가 업데이트돼요",
+                  "그래프가 걸음마다 실시간으로 증가하여 페이스 변화를 표시해요",
+                  "일시정지 버튼으로 측정을 중단하고 재개할 수 있어요",
+                  "종료 버튼으로 세션을 완료하고 요약 화면으로 이동해요"
+                ]
+              },
+              "modifiedFiles": [
+                "Views/HomeView.swift"
+              ],
+              "checklist_ux": [
+                "시뮬레이터 빌드가 잘 되나요?",
+                "홈 화면에 걸음수, 속도, 보폭이 큰 숫자로 보이나요?",
+                "중앙에 그래프 영역이 표시되나요?",
+                "하단에 시작 버튼이 크게 보이나요?",
+                "시작 버튼을 누르면 일시정지와 종료 버튼으로 바뀌나요?"
+              ]
+            }
+          },
+          {
+            "id": 3,
+            "title": "RealTimeGraphView 개발",
+            "title_ux": "실시간 그래프 화면 만들기",
+            "summary_ux": "걸음마다 업데이트되는 속도 변화 그래프 구현하기",
+            "status": "completed",
+            "testStatus": "ready",
+            "detail": {
+              "description_ux": {
+                "general": [],
+                "view": [
+                  "중앙에 부드러운 파란색 곡선 그래프가 표시돼요",
+                  "가로축은 시간, 세로축은 속도를 나타내요",
+                  "왼쪽에서 오른쪽으로 시간이 흘러가며 그래프가 확장돼요",
+                  "현재 시점이 항상 오른쪽 끝에 위치해요"
+                ],
+                "feature": [
+                  "걸음마다 새로운 데이터 포인트가 추가돼요",
+                  "그래프가 실시간으로 업데이트되어 페이스 변화를 시각화해요",
+                  "부드러운 곡선으로 속도 변화를 자연스럽게 표현해요",
+                  "시간이 지나면서 그래프가 자동으로 스크롤돼요"
+                ]
+              },
+              "modifiedFiles": [
+                "Views/RealTimeGraphView.swift"
+              ],
+              "checklist_ux": [
+                "시뮬레이터 빌드가 잘 되나요?",
+                "그래프가 파란색 곡선으로 표시되나요?",
+                "가로축과 세로축이 적절히 표시되나요?",
+                "시간이 지나면서 그래프가 움직이나요?"
+              ]
+            }
+          },
+          {
+            "id": 4,
+            "title": "SummaryView 개발",
+            "title_ux": "운동 완료 요약 화면 만들기",
+            "summary_ux": "운동 종료 후 총 걸음수, 평균 속도 등 결과 표시 화면",
+            "status": "completed",
+            "testStatus": "ready",
+            "detail": {
+              "description_ux": {
+                "general": [],
+                "view": [
+                  "상단에 '운동 완료' 제목이 표시돼요",
+                  "중앙에 총 걸음수, 평균 속도, 평균 보폭이 카드 형태로 표시돼요",
+                  "하단에 완성된 세션 그래프가 표시돼요",
+                  "맨 아래에 '홈으로 돌아가기' 버튼이 있어요"
+                ],
+                "feature": [
+                  "완료된 세션의 통계를 요약하여 보여줘요",
+                  "세션 데이터가 SwiftData에 자동으로 저장돼요",
+                  "전체 세션 동안의 그래프를 다시 확인할 수 있어요",
+                  "홈 버튼을 누르면 메인 화면으로 돌아가요"
+                ]
+              },
+              "modifiedFiles": [
+                "Views/SummaryView.swift"
+              ],
+              "checklist_ux": [
+                "시뮬레이터 빌드가 잘 되나요?",
+                "'운동 완료' 제목이 상단에 보이나요?",
+                "총 걸음수, 평균 속도, 평균 보폭이 카드로 표시되나요?",
+                "완성된 그래프가 하단에 표시되나요?",
+                "'홈으로 돌아가기' 버튼이 보이나요?"
+              ]
+            }
+          },
+          {
+            "id": 5,
+            "title": "HistoryView 개발",
+            "title_ux": "운동 기록 화면 만들기",
+            "summary_ux": "과거 운동 세션들을 목록으로 보여주는 화면 구현하기",
+            "status": "completed",
+            "testStatus": "ready",
+            "detail": {
+              "description_ux": {
+                "general": [],
+                "view": [
+                  "상단에 '운동 기록' 제목이 표시돼요",
+                  "중앙에 과거 세션들이 리스트 형태로 표시돼요",
+                  "각 항목에 날짜, 걸음수, 평균 속도, 운동 시간이 표시돼요",
+                  "기록이 없을 때는 안내 메시지와 시작 버튼이 표시돼요"
+                ],
+                "feature": [
+                  "저장된 모든 세션을 최신순으로 표시해요",
+                  "각 세션을 탭하면 상세 정보를 볼 수 있어요",
+                  "세션이 없을 때 '아직 기록이 없습니다' 메시지를 표시해요",
+                  "첫 운동 시작을 유도하는 버튼을 제공해요"
+                ]
+              },
+              "modifiedFiles": [
+                "Views/HistoryView.swift"
+              ],
+              "checklist_ux": [
+                "시뮬레이터 빌드가 잘 되나요?",
+                "'운동 기록' 제목이 상단에 보이나요?",
+                "세션이 없을 때 '아직 기록이 없습니다' 메시지가 보이나요?",
+                "첫 운동 시작 버튼이 표시되나요?"
+              ]
+            }
+          },
+          {
+            "id": 6,
+            "title": "SessionDetailView 개발",
+            "title_ux": "운동 상세 화면 만들기",
+            "summary_ux": "선택한 운동 세션의 자세한 정보와 그래프를 보여주는 화면",
+            "status": "completed",
+            "testStatus": "ready",
+            "detail": {
+              "description_ux": {
+                "general": [],
+                "view": [
+                  "상단에 세션 날짜와 시간이 표시돼요",
+                  "중앙에 총 걸음수, 평균 속도, 평균 보폭, 운동 시간이 표시돼요",
+                  "하단에 해당 세션의 전체 그래프가 표시돼요",
+                  "뒤로 가기 버튼으로 이전 화면으로 돌아갈 수 있어요"
+                ],
+                "feature": [
+                  "선택한 세션의 모든 정보를 상세히 표시해요",
+                  "세션 동안 수집된 전체 그래프 데이터를 시각화해요",
+                  "세션의 시작과 종료 시간을 명확히 표시해요",
+                  "해당 세션의 최고 속도와 최저 속도도 표시해요"
+                ]
+              },
+              "modifiedFiles": [
+                "Views/SessionDetailView.swift"
+              ],
+              "checklist_ux": [
+                "시뮬레이터 빌드가 잘 되나요?",
+                "세션 날짜와 시간이 상단에 표시되나요?",
+                "운동 통계가 중앙에 잘 보이나요?",
+                "전체 그래프가 하단에 표시되나요?",
+                "뒤로 가기 버튼이 작동하나요?"
+              ]
+            }
+          },
+          {
+            "id": 7,
+            "title": "PermissionView 개발",
+            "title_ux": "권한 요청 화면 만들기",
+            "summary_ux": "Motion & Fitness 권한이 필요함을 안내하는 화면 구현",
+            "status": "completed",
+            "testStatus": "ready",
+            "detail": {
+              "description_ux": {
+                "general": [],
+                "view": [
+                  "중앙에 권한이 필요한 이유가 설명돼요",
+                  "걸음수와 속도 측정을 위해 센서 접근이 필요하다고 안내해요",
+                  "하단에 '설정에서 권한 허용' 버튼이 있어요",
+                  "권한 허용 후 앱을 다시 실행하라는 안내가 있어요"
+                ],
+                "feature": [
+                  "Motion & Fitness 권한이 거부된 경우 표시돼요",
+                  "권한이 왜 필요한지 사용자 친화적으로 설명해요",
+                  "설정 앱의 해당 항목으로 바로 이동하는 딥링크를 제공해요",
+                  "권한 허용 후 앱을 재시작하면 자동으로 홈 화면이 표시돼요"
+                ]
+              },
+              "modifiedFiles": [
+                "Views/PermissionView.swift"
+              ],
+              "checklist_ux": [
+                "시뮬레이터 빌드가 잘 되나요?",
+                "권한이 필요한 이유 설명이 보이나요?",
+                "'설정에서 권한 허용' 버튼이 보이나요?",
+                "버튼을 누르면 설정 앱으로 이동하나요?"
+              ]
+            }
+          },
+          {
+            "id": 8,
+            "title": "WalkingViewModel 구현",
+            "title_ux": "화면 연결 로직 만들기",
+            "summary_ux": "화면과 센서 기능을 연결하는 중간 관리 기능 구현하기",
+            "status": "completed",
+            "testStatus": "excluded",
+            "detail": {
+              "description_ux": {
+                "general": [],
+                "view": [],
+                "feature": [
+                  "CoreMotionService와 SessionService를 연결해요",
+                  "현재 세션의 상태를 관리해요 (idle/running/paused)",
+                  "실시간으로 수집되는 센서 데이터를 화면에 연결해요",
+                  "시작, 일시정지, 종료 등의 사용자 액션을 처리해요",
+                  "화면과 Service 계층 사이의 중재자 역할을 수행해요"
+                ]
+              },
+              "modifiedFiles": [
+                "ViewModels/WalkingViewModel.swift"
+              ],
+              "checklist_ux": []
+            }
+          }
+        ],
+        "taskCount": 8,
+        "completedCount": 8
+      }
+    ],
+    "totalTasks": 18,
+    "completedTasks": 18,
+    "createdAt": "2025-11-16T00:00:00Z"
+  }
+}

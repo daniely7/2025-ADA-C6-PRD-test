@@ -1,0 +1,259 @@
+{
+  "idea_intro": "현재 공간이 얼마나 시끄러운지 데시벨 수치와 그래프로 실시간 보여주는 소음 측정 앱",
+  "persona": "집중(공부), 녹음, 방송, 수면 등 조용한 환경이 필요할 때 소음 수준을 객관적으로 확인하고 싶은 사람",
+  "situation": "현재 공간의 소음 수준을 확인하고 싶을 때",
+  "core_pain": "소음이 시끄럽다고 느껴도 객관적 수치로 확인하거나 증거로 기록할 방법이 없어서, 주관적 감각에만 의존해야 하는 문제",
+  "desired_outcome": "앱 켜면 즉시 데시벨 수치가 표시되고, 실시간 그래프로 순간적인 소음 변화를 포착하면서, 아 지금 이 소리가 70dB였구나 하고 객관적으로 확인되는 즉각적 효용 체감",
+  "core_tasks": ["소음 측정 시작", "실시간 데시벨 확인", "그래프로 변화 추적"],
+  "core_features": [
+    {
+      "name": "즉시 측정",
+      "icon": "⚡",
+      "how_it_works": "앱 켜는 순간 설정 없이 자동으로 마이크 활성화",
+      "immediate_effect": "데시벨 수치 바로 화면에 표시",
+      "benefit": "설정할 것 없이 바로 확인되네 즉각 사용 가능"
+    },
+    {
+      "name": "실시간 그래프",
+      "icon": "📊",
+      "how_it_works": "소음 레벨이 변할 때마다 그래프가 실시간으로 움직임",
+      "immediate_effect": "순간적 소음 피크 시각적 포착",
+      "benefit": "아, 저 소리가 문제였구나 원인 파악 가능"
+    },
+    {
+      "name": "최대/최소/평균 기록",
+      "icon": "📝",
+      "how_it_works": "측정하는 동안 최댓값, 최솟값, 평균값 자동 계산",
+      "immediate_effect": "히스토리로 저장되어 나중에 비교 가능",
+      "benefit": "어제보다 조용하네 객관적 비교 기준 확보"
+    }
+  ],
+  "main_scenario": {
+    "flow": [
+      {
+        "icon": "🎊",
+        "title": "소음 인지",
+        "trigger": "지금 소음이 시끄러운 것 같음",
+        "response": "객관적으로 확인하고 싶어 앱 실행"
+      },
+      {
+        "icon": "📱",
+        "title": "앱 실행",
+        "action": "앱 아이콘 탭",
+        "screen": "즉시 측정 시작, 큰 데시벨 수치 화면에 표시"
+      },
+      {
+        "icon": "📊",
+        "title": "실시간 확인",
+        "action": "마이크 자동 활성화",
+        "reaction": "데시벨 수치 + 실시간 그래프로 소음 변화 추적"
+      },
+      {
+        "icon": "✅",
+        "title": "객관적 확인",
+        "when": "수치와 그래프 확인",
+        "feedback": "아, 지금 70dB구나 객관적 판단 완료"
+      }
+    ]
+  },
+  "interaction_constraints": "즉시 측정 시작 가능, 실시간 확인 필수",
+  "success_signals": ["즉시 데시벨 수치 표시", "실시간 그래프 업데이트", "소음 변화 시각적 포착"],
+  "product_guardrails": "복잡한 설정이나 캘리브레이션 과정 없이 즉시 측정 가능해야 함",
+  "edge_behavior": null,
+  "data_state_spine": null,
+  "summary": {
+    "one_liner": "집중(공부), 녹음, 방송, 수면 등 조용한 환경이 필요한 사람이 현재 공간의 소음 수준을 객관적 데이터로 즉시 확인하게 만드는 앱",
+    "finalized": true
+  },
+  "q_status": {
+    "q1_done": true,
+    "q1_approved": true,
+    "q1_pending_approval": false,
+    "f1_pass": true,
+    "q2_done": true,
+    "q2_approved": true,
+    "q2_pending_approval": false,
+    "q3_done": true,
+    "q3_approved": true,
+    "q3_pending_approval": false,
+    "q4_done": true,
+    "q4_approved": true,
+    "q4_pending_approval": false,
+    "q5_done": true,
+    "q5_approved": true,
+    "q5_pending_approval": false,
+    "q6_done": true,
+    "q6_approved": true,
+    "q6_pending_approval": false,
+    "q7_done": true,
+    "q7_approved": true,
+    "q7_pending_approval": false,
+    "all_complete": true
+  },
+  "validation": {
+    "persona": {
+      "status": "valid",
+      "checked_at": "2025-01-15T00:01:00Z",
+      "rules_passed": ["min_length", "has_context", "specific_use_case"],
+      "errors": []
+    },
+    "situation": {
+      "status": "valid",
+      "checked_at": "2025-01-15T00:01:00Z",
+      "rules_passed": ["min_length", "has_context"],
+      "errors": []
+    },
+    "core_pain": {
+      "status": "valid",
+      "checked_at": "2025-01-15T00:02:00Z",
+      "rules_passed": ["min_length", "no_competitor_mention", "has_problem_keyword"],
+      "errors": []
+    },
+    "desired_outcome": {
+      "status": "valid",
+      "checked_at": "2025-01-15T00:03:00Z",
+      "rules_passed": ["min_length", "has_immediacy", "is_measurable"],
+      "errors": []
+    },
+    "core_tasks": {
+      "status": "valid",
+      "checked_at": "2025-01-15T00:03:00Z",
+      "rules_passed": ["has_items", "verb_form"],
+      "errors": []
+    },
+    "core_features": {
+      "status": "valid",
+      "checked_at": "2025-01-15T00:05:00Z",
+      "rules_passed": ["has_items", "three_line_block"],
+      "errors": []
+    },
+    "main_scenario": {
+      "status": "valid",
+      "checked_at": "2025-01-15T00:04:00Z",
+      "rules_passed": ["has_flow", "four_steps"],
+      "errors": []
+    },
+    "summary": {
+      "status": "valid",
+      "checked_at": "2025-01-15T00:06:00Z",
+      "rules_passed": ["has_one_liner", "finalized"],
+      "errors": []
+    },
+    "interaction_constraints": {
+      "status": "inferred",
+      "checked_at": "2025-01-15T00:01:00Z",
+      "rules_passed": ["derived_from_context"],
+      "errors": []
+    },
+    "success_signals": {
+      "status": "valid",
+      "checked_at": "2025-01-15T00:03:00Z",
+      "rules_passed": ["has_items"],
+      "errors": []
+    },
+    "product_guardrails": {
+      "status": "inferred",
+      "checked_at": "2025-01-15T00:02:00Z",
+      "rules_passed": ["derived_from_pain"],
+      "errors": []
+    },
+    "edge_behavior": {
+      "status": "not_set",
+      "checked_at": null,
+      "rules_passed": [],
+      "errors": []
+    },
+    "data_state_spine": {
+      "status": "not_set",
+      "checked_at": null,
+      "rules_passed": [],
+      "errors": []
+    }
+  },
+  "history": {
+    "persona": [
+      {
+        "timestamp": "2025-01-15T00:00:00Z",
+        "question": "Q1",
+        "value": "소음이 신경 쓰이는 사람",
+        "agent": "agent.discovery",
+        "action": "weak_proposal"
+      },
+      {
+        "timestamp": "2025-01-15T00:01:00Z",
+        "question": "Q2",
+        "value": "집중(공부), 녹음, 방송, 수면 등 조용한 환경이 필요할 때 소음 수준을 객관적으로 확인하고 싶은 사람",
+        "agent": "agent.discovery",
+        "action": "strong_proposal_approved"
+      }
+    ],
+    "situation": [
+      {
+        "timestamp": "2025-01-15T00:00:00Z",
+        "question": "Q1",
+        "value": "현재 공간의 소음 수준을 확인하고 싶을 때",
+        "agent": "agent.discovery",
+        "action": "weak_proposal"
+      }
+    ],
+    "core_pain": [
+      {
+        "timestamp": "2025-01-15T00:00:00Z",
+        "question": "Q1",
+        "value": "소음 수준을 객관적으로 파악하기 어려움",
+        "agent": "agent.discovery",
+        "action": "weak_proposal"
+      },
+      {
+        "timestamp": "2025-01-15T00:02:00Z",
+        "question": "Q3",
+        "value": "소음이 시끄럽다고 느껴도 객관적 수치로 확인하거나 증거로 기록할 방법이 없어서, 주관적 감각에만 의존해야 하는 문제",
+        "agent": "agent.discovery",
+        "action": "strong_proposal_approved"
+      }
+    ],
+    "desired_outcome": [
+      {
+        "timestamp": "2025-01-15T00:00:00Z",
+        "question": "Q1",
+        "value": "데시벨 수치와 그래프로 실시간 확인",
+        "agent": "agent.discovery",
+        "action": "weak_proposal"
+      },
+      {
+        "timestamp": "2025-01-15T00:03:00Z",
+        "question": "Q4",
+        "value": "앱 켜면 즉시 데시벨 수치가 표시되고, 실시간 그래프로 순간적인 소음 변화를 포착하면서, 아 지금 이 소리가 70dB였구나 하고 객관적으로 확인되는 즉각적 효용 체감",
+        "agent": "agent.discovery",
+        "action": "strong_proposal_approved"
+      }
+    ],
+    "core_tasks": [],
+    "main_scenario": [
+      {
+        "timestamp": "2025-01-15T00:04:00Z",
+        "question": "Q5",
+        "value": "소음 인지 → 앱 실행 → 실시간 확인 → 객관적 확인",
+        "agent": "agent.scenario",
+        "action": "flow_approved"
+      }
+    ]
+  },
+  "metadata": {
+    "version": "2.0",
+    "created_at": "2025-01-15T00:00:00Z",
+    "last_updated": "2025-01-15T00:06:00Z",
+    "last_agent": "agent.summary",
+    "session_id": "session_001"
+  },
+  "ux_state": {
+    "confirmation_history": [4, 7, 1, 5, 2, 6],
+    "user_confidence_level": "confident",
+    "greeting_version_used": 1,
+    "question_style_history": {
+      "q2": 5,
+      "q3": 1,
+      "q4": 2
+    }
+  }
+}

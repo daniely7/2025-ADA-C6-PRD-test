@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/yeogangsu/Desktop/wwai-prd_test/test/Test_3/**)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

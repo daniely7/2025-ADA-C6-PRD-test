@@ -1,0 +1,171 @@
+{
+  "idea_intro": "걸음수, 속도, 보폭 리듬을 실시간으로 분석해 그래프로 보여주는 오프라인 걷기 분석 앱",
+  "persona": "산책러·러너·다이어트 중인 사용자, 야외 운동 시 실시간 페이스 조절과 운동 강도 확인 필요",
+  "situation": "야외에서 걸을 때 (공원, 산책로, 러닝 코스)",
+  "core_pain": "운동 중 기존 앱(Health 등)은 정보가 너무 많아 핵심을 놓치고, 내가 빨라지고 있는지, 페이스나 리듬이 어떻게 변하는지 실시간으로 직관적으로 체감하기 어려워서 운동 개선 여부를 즉시 알 수 없는 문제",
+  "desired_outcome": "걷는 순간마다 그래프가 실시간으로 움직이는 시각적 쾌감을 느끼고, 페이스 변화를 한눈에 보며 즉시 조절 가능하며, GPS 없이도 정확한 데이터를 바로 확인하는 즉각적 효용 체감",
+  "core_tasks": ["실시간 걸음수 측정", "속도·보폭 분석", "그래프 실시간 표시", "페이스 변화 시각화"],
+  "core_features": [
+    {
+      "name": "실시간 걷기 측정",
+      "icon": "📊",
+      "how_it_works": "앱 실행 후 시작 버튼 탭",
+      "immediate_effect": "0.5초 내 걸음수·속도·보폭 측정 시작",
+      "benefit": "복잡한 설정 없이 바로 측정"
+    },
+    {
+      "name": "3대 핵심 지표만 표시",
+      "icon": "📈",
+      "how_it_works": "걷는 동안 걸음수·속도·보폭만 큰 숫자로 표시",
+      "immediate_effect": "불필요한 정보 없이 핵심만 확인",
+      "benefit": "내가 지금 얼마나 걷고 있는지 한눈에 파악"
+    },
+    {
+      "name": "움직이는 그래프",
+      "icon": "⚡",
+      "how_it_works": "걸음마다 그래프가 실시간으로 증가",
+      "immediate_effect": "페이스 변화를 시각적으로 즉시 확인",
+      "benefit": "내가 빨라지고 있다 실시간 쾌감과 조절 가능"
+    },
+    {
+      "name": "요약 + 저장",
+      "icon": "💾",
+      "how_it_works": "종료 버튼 탭",
+      "immediate_effect": "총 걸음수·평균 속도·보폭 + 그래프 자동 저장",
+      "benefit": "오늘 운동 어땠지? 기록을 언제든 확인 가능"
+    }
+  ],
+  "main_scenario": {
+    "flow": [
+      {
+        "icon": "🚶",
+        "title": "운동 시작",
+        "trigger": "공원·산책로 도착",
+        "response": "앱 실행 버튼 탭"
+      },
+      {
+        "icon": "📱",
+        "title": "측정 시작",
+        "action": "시작 버튼 탭",
+        "reaction": "0.5초 내 센서 활성화, 핵심 지표만 표시"
+      },
+      {
+        "icon": "📊",
+        "title": "실시간 확인",
+        "action": "걷는 동안",
+        "reaction": "걸음수·속도·보폭 그래프가 실시간으로 움직임, 페이스 변화 즉시 확인"
+      },
+      {
+        "icon": "🎯",
+        "title": "운동 완료",
+        "action": "종료 버튼 탭",
+        "feedback": "총 걸음수·평균 속도·보폭 요약 + 그래프 저장"
+      }
+    ]
+  },
+  "interaction_constraints": "야외 운동 중 한 손으로 조작, 화면 한눈에 확인 가능해야 함",
+  "success_signals": ["그래프가 실시간으로 움직임", "페이스 변화 즉시 확인 가능", "GPS 없이도 정확한 데이터 표시"],
+  "product_guardrails": "불필요한 정보는 추가하지 않음, 핵심 지표만 표시",
+  "edge_behavior": null,
+  "data_state_spine": null,
+  "summary": {
+    "one_liner": "산책러·러너·다이어트 중인 사용자가 야외에서 걸을 때 실시간으로 걸음수·속도·보폭을 그래프로 바로 확인하게 만드는 앱",
+    "finalized": true
+  },
+  "q_status": {
+    "q1_done": true,
+    "q2_done": true,
+    "q3_done": true,
+    "q4_done": true,
+    "q5_done": true,
+    "q6_done": true,
+    "q7_done": true
+  },
+  "validation": {
+    "persona": {
+      "status": "not_set",
+      "checked_at": null,
+      "rules_passed": [],
+      "errors": []
+    },
+    "situation": {
+      "status": "not_set",
+      "checked_at": null,
+      "rules_passed": [],
+      "errors": []
+    },
+    "core_pain": {
+      "status": "not_set",
+      "checked_at": null,
+      "rules_passed": [],
+      "errors": []
+    },
+    "desired_outcome": {
+      "status": "not_set",
+      "checked_at": null,
+      "rules_passed": [],
+      "errors": []
+    },
+    "core_tasks": {
+      "status": "not_set",
+      "checked_at": null,
+      "rules_passed": [],
+      "errors": []
+    },
+    "interaction_constraints": {
+      "status": "not_set",
+      "checked_at": null,
+      "rules_passed": [],
+      "errors": []
+    },
+    "success_signals": {
+      "status": "not_set",
+      "checked_at": null,
+      "rules_passed": [],
+      "errors": []
+    },
+    "product_guardrails": {
+      "status": "not_set",
+      "checked_at": null,
+      "rules_passed": [],
+      "errors": []
+    },
+    "edge_behavior": {
+      "status": "not_set",
+      "checked_at": null,
+      "rules_passed": [],
+      "errors": []
+    },
+    "data_state_spine": {
+      "status": "not_set",
+      "checked_at": null,
+      "rules_passed": [],
+      "errors": []
+    }
+  },
+  "history": {
+    "persona": [],
+    "situation": [],
+    "core_pain": [],
+    "desired_outcome": [],
+    "core_tasks": [],
+    "main_scenario": []
+  },
+  "metadata": {
+    "version": "2.0",
+    "created_at": "2025-11-15T00:00:00Z",
+    "last_updated": "2025-11-15T00:00:00Z",
+    "last_agent": "agent.discovery",
+    "session_id": "session_20251115_001"
+  },
+  "ux_state": {
+    "confirmation_history": [],
+    "user_confidence_level": "neutral",
+    "greeting_version_used": 1,
+    "question_style_history": {
+      "q2": null,
+      "q3": null,
+      "q4": null
+    }
+  }
+}
